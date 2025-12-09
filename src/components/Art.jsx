@@ -21,7 +21,7 @@ const Art = () => {
 	
 	maskTimeline
 	 .to('.will-fade', { opacity: 0, stagger: 0.2, ease: 'power1.inOut', })
-	 .to('.masked-img', { scale: 1.3, maskPosition: 'center', maskSize: '400%', duration: 1, ease: 'power1.inOut '})
+	 .to('.masked-img', { scale: 1, maskPosition: 'center', maskSize: '400%', duration: 1, ease: 'power1.inOut '})
 	 .to('#masked-content', { opacity: 1, duration: 1, ease: 'power1.inOut'})
  })
  
@@ -61,8 +61,8 @@ const Art = () => {
 		<div className="masked-container">
 		 <h2 className="will-fade">Filosofi Logo</h2>
 		 <div id="masked-content">
-			<h3>Made with Craft, Poured with Passion</h3>
-			<p>This isn’t just a drink. It’s a carefully crafted moment made just for you.</p>
+			<h3>Filosofi Logo Kami</h3>
+			<p>Lorem Ipsum.</p>
 		 </div>
 		</div>
 	 </div>
