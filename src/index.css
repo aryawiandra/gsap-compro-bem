@@ -7,12 +7,29 @@
   src: url("/fonts/Modern Negra Demo.ttf") format("truetype");
 }
 
+@font-face {
+  font-family: "Roadster Script";
+  src: url("/fonts/Roadster Script.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Holen Vintage";
+  src: url("/fonts/Holen Vintage.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+}
+
 @theme {
   --color-yellow: #e7d393;
   --color-white-100: #efefef;
   --font-sans: "Mona Sans", sans-serif;
   --font-modern-negra: "Modern Negra", sans-serif;
   --font-serif: "DM Serif Text", serif;
+  --font-roadster: "Roadster Script", cursive;
+  --font-poppins: "Poppins", sans-serif;
+  --font-holen: "Holen Vintage", serif;
 }
 
 html,
@@ -41,10 +58,9 @@ body {
 }
 
 @utility text-gradient {
-  background: linear-gradient(to bottom, #ffffff, #898989);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  background: none;
+  color: #4e101c;
+  -webkit-text-fill-color: #4e101c;
 }
 
 @utility radial-gradient {
@@ -96,7 +112,13 @@ body {
     @apply relative z-10 min-h-dvh w-full border border-transparent;
 
     h1 {
-      @apply md:mt-32 mt-40 text-8xl md:text-[20vw] leading-none text-center font-modern-negra;
+      @apply md:mt-32 mt-40 text-7xl md:text-[16vw] leading-none text-center font-holen font-bold;
+      letter-spacing: 0.06em;
+      color: #4e101c;
+      -webkit-text-fill-color: #4e101c;
+      -webkit-text-stroke: 3px #ffffff;
+      text-stroke: 3px #ffffff;
+      text-shadow: 0 0 18px rgba(255, 255, 255, 0.6);
     }
 
     .left-leaf {
@@ -113,12 +135,40 @@ body {
       .content {
         @apply flex lg:flex-row flex-col w-full gap-10 justify-between items-center lg:items-end mx-auto;
 
-        p:nth-of-type(2) {
-          @apply font-modern-negra text-6xl text-yellow max-w-xl;
+        .hero-values {
+          @apply w-full flex justify-center;
+
+          h2 {
+            @apply text-center text-yellow;
+            font-family: var(--font-holen);
+            font-size: clamp(2.5rem, 5vw, 4.25rem);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            line-height: 1.1;
+            -webkit-text-stroke: 1.5px #ffffff;
+            text-stroke: 1.5px #ffffff;
+            text-shadow: 0 0 14px rgba(255, 255, 255, 0.35);
+            white-space: nowrap;
+          }
         }
 
-        p:last-of-type {
-          @apply 2xl:text-start text-center;
+        .script-values {
+          font-family: var(--font-holen);
+          font-size: clamp(2.75rem, 5vw, 5rem);
+          color: #e2c649;
+          letter-spacing: 0.16em;
+          text-shadow: 0 0 18px rgba(226, 198, 73, 0.55);
+          text-transform: uppercase;
+          line-height: 1.15;
+          -webkit-text-stroke: 2px #ffffff;
+          text-stroke: 2px #ffffff;
+          text-align: center;
+        }
+
+        @media (min-width: 768px) {
+          .script-values {
+            text-align: left;
+          }
         }
 
         .view-cocktails {
@@ -130,6 +180,21 @@ body {
 
           a {
             @apply font-semibold opacity-80 2xl:text-start text-center hover:text-yellow;
+          }
+
+          .vision-copy {
+            font-family: var(--font-poppins);
+            color: #0b0b0b;
+            line-height: 1.7;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(6px);
+          }
+
+          .vision-copy strong {
+            font-weight: 600;
           }
         }
       }
@@ -152,38 +217,22 @@ body {
     }
 
     .list {
-      @apply container mx-auto relative z-10 flex md:flex-row flex-col justify-between items-start gap-20 pt-40 2xl:px-0 px-5;
+      @apply container mx-auto relative z-10 flex justify-center items-center gap-12 pt-40 2xl:px-0 px-5;
 
-      .popular {
-        @apply space-y-8 w-full md:w-fit;
+      h3 {
+        @apply text-yellow text-center;
+        font-family: var(--font-holen);
+        font-size: clamp(2.25rem, 4vw, 3.25rem);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        line-height: 1.1;
+        -webkit-text-stroke: 1.5px #ffffff;
+        text-stroke: 1.5px #ffffff;
+        text-shadow: 0 0 14px rgba(255, 255, 255, 0.35);
       }
 
-      .loved {
-        @apply space-y-8 w-full md:w-fit pb-20 md:pb-0;
-      }
-
-      h2 {
-        @apply text-xl font-medium;
-      }
-
-      ul {
-        @apply space-y-8;
-
-        li {
-          @apply flex justify-between items-start;
-
-          h3 {
-            @apply font-modern-negra 2xl:text-3xl text-xl text-yellow;
-          }
-
-          p {
-            @apply text-sm;
-          }
-
-          span {
-            @apply text-xl font-medium;
-          }
-        }
+      .value-row {
+        @apply flex flex-wrap justify-center items-center gap-10 w-full;
       }
     }
   }

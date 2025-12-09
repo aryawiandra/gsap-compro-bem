@@ -17,56 +17,9 @@ const navLinks = [
   },
 ];
 
-const misiLists1 = [
-  {
-    name: "Membangun internal",
-    detail:
-      "yang harmonis berlandaskan pada semangat inklusivitas untuk setiap fungsionaris BEM UI",
-  },
-  {
-    name: "Mendorong pembentukan SDM",
-    detail: "Battle",
-  },
-  {
-    name: "Rhino Pale Ale",
-    country: "CA",
-    detail: "750 ml",
-    price: "$20",
-  },
-  {
-    name: "Irish Guinness",
-    country: "IE",
-    detail: "600 ml",
-    price: "$29",
-  },
-];
+const misiLists1 = [];
 
-const misiLists2 = [
-  {
-    name: "Tropical Bloom",
-    country: "US",
-    detail: "Battle",
-    price: "$10",
-  },
-  {
-    name: "Passionfruit Mint",
-    country: "US",
-    detail: "Battle",
-    price: "$49",
-  },
-  {
-    name: "Citrus Glow",
-    country: "CA",
-    detail: "750 ml",
-    price: "$20",
-  },
-  {
-    name: "Lavender Fizz",
-    country: "IE",
-    detail: "600 ml",
-    price: "$29",
-  },
-];
+const misiLists2 = [];
 
 const profileLists = [
   {
@@ -83,15 +36,9 @@ const profileLists = [
   },
 ];
 
-const featureLists = [
-  "Biru Muda & Biru Tua",
-  "Dua Bulat & Enam Gelombang",
-];
+const featureLists = ["Biru Muda & Biru Tua", "Dua Bulat & Enam Gelombang"];
 
-const goodLists = [
-  "Kincir Angin",
-  "Kepingan Puzzle",
-];
+const goodLists = ["Kincir Angin", "Kepingan Puzzle"];
 
 const storeInfo = {
   heading: "Tetap Terhubung dengan Kami",
