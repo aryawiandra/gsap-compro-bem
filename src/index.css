@@ -95,9 +95,20 @@ body {
     @apply fixed z-50 w-full;
     border-bottom: 1px solid rgba(255, 255, 255, 0.18);
     box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+    background: linear-gradient(
+      90deg,
+      rgba(255, 213, 31, 0.94) 0%,
+      rgba(197, 184, 117, 0.9) 50%,
+      rgba(255, 213, 31, 0.92) 100%
+    );
+    backdrop-filter: blur(12px);
 
     div {
       @apply flex md:flex-row flex-col md:justify-between items-center gap-5 py-5 lg:px-0 px-5 container mx-auto;
+    }
+
+    img {
+      @apply h-14 md:h-16 w-auto;
     }
 
     h3 {
@@ -109,6 +120,14 @@ body {
 
     ul {
       @apply flex-center lg:gap-12 gap-7;
+
+      li a {
+        @apply text-lg md:text-xl font-extrabold tracking-wide text-white transition-opacity;
+      }
+
+      li a:hover {
+        @apply opacity-90;
+      }
     }
   }
 
@@ -398,18 +417,27 @@ body {
     }
 
     .cocktail-tabs {
-      @apply grid md:grid-cols-4 grid-cols-2 md:gap-20 gap-10 sm:mb-32 mb-20 relative z-10 md:max-w-6xl md:mx-auto;
+      @apply flex items-center gap-8 sm:gap-10 md:gap-14 lg:gap-16 sm:mb-32 mb-20 relative z-10 w-full md:max-w-6xl md:mx-auto overflow-x-auto ps-10 pe-8 sm:ps-12 sm:pe-10 md:ps-16 md:pe-12 py-4;
+      background: linear-gradient(90deg, #e1c455 0%, #cfa23a 45%, #b98222 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      border-radius: 18px;
+      scrollbar-width: none;
+    }
 
-      button {
-        @apply md:text-3xl text-xl pb-2 cursor-pointer hover:text-yellow hover:border-yellow border-b-1 transition-colors font-holen;
-      }
+    .cocktail-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cocktail-tabs button {
+      @apply md:text-3xl text-xl pb-2 cursor-pointer hover:text-yellow hover:border-yellow border-b-1 transition-colors font-holen flex-shrink-0 whitespace-nowrap;
     }
 
     .content {
       @apply flex flex-col justify-between items-center container mx-auto relative;
 
       .arrows {
-        @apply flex items-center justify-between w-full absolute;
+        @apply flex items-center justify-between w-full absolute z-20 pointer-events-auto;
 
         button {
           @apply cursor-pointer transition-colors max-w-36;
@@ -422,7 +450,12 @@ body {
     }
 
     .cocktail {
-      @apply flex-center mt-10;
+      @apply flex-center mt-6;
+      transform: translateY(-24px);
+
+      @media (min-width: 768px) {
+        transform: translateY(-32px);
+      }
 
       img {
         @apply object-contain h-[60vh];
@@ -433,10 +466,14 @@ body {
       @apply flex max-md:flex-col gap-10 md:items-center justify-between w-full lg:absolute bottom-0;
 
       .info {
-        @apply space-y-4 lg:translate-y-20;
+        @apply space-y-4;
 
         #title {
-          @apply font-holen md:text-6xl text-3xl text-yellow max-w-40;
+          @apply font-holen md:text-4xl sm:text-3xl text-2xl text-yellow leading-tight md:max-w-2xl max-w-none;
+        }
+
+        #title span {
+          @apply block whitespace-nowrap;
         }
       }
 

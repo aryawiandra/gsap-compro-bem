@@ -18,7 +18,7 @@ const Navbar = () => {
       { backgroundColor: "transparent", backdropFilter: "blur(0px)" },
       {
         background:
-          "linear-gradient(90deg, rgba(255, 213, 31, 0.85), rgba(255, 213, 31, 0.6))",
+          "linear-gradient(90deg, rgba(255, 213, 31, 0.94) 0%, rgba(197, 184, 117, 0.9) 50%, rgba(255, 213, 31, 0.92) 100%)",
         backdropFilter: "blur(16px)",
         duration: 1,
         ease: "power1.inOut",

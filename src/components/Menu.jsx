@@ -5,6 +5,34 @@ import { useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 
+const bidangUnits = {
+  KKI: [
+    "Biro Desain Komunikasi Visual (DKV)",
+    "Biro Hubungan Masyarakat (Humas)",
+    "Biro Multimedia",
+  ],
+  Internal: [
+    "Biro Kesekretariatan",
+    "Biro Penelitian dan Pengembangan",
+    "Biro Pengembangan Sumber Daya Manusia",
+  ],
+  "Bidang Internal": [
+    "Biro Kesekretariatan",
+    "Biro Penelitian dan Pengembangan",
+    "Biro Pengembangan Sumber Daya Manusia",
+  ],
+  Keuangan: ["Biro Keuangan"],
+  "Minat & Bakat": [
+    "Departemen Seni Budaya",
+    "Departemen Olahraga",
+    "Departemen Pendidikan dan Keilmuan",
+  ],
+  "Sosial Politik": [
+    "Departemen Kajian Strategis",
+    "Departemen Aksi dan Propaganda",
+  ],
+};
+
 const Menu = () => {
   const contentRef = useRef();
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -58,6 +86,7 @@ const Menu = () => {
   const currentCocktail = getCocktailAt(0);
   const prevCocktail = getCocktailAt(-1);
   const nextCocktail = getCocktailAt(1);
+  const currentUnits = bidangUnits[currentCocktail.name] || [];
 
   return (
     <section id="menu" aria-labelledby="menu-heading">
@@ -97,19 +126,20 @@ const Menu = () => {
       <div className="content">
         <div className="arrows">
           <button
-            className="text-left"
+            className="text-left flex items-center gap-2"
             onClick={() => goToSlide(currentIndex - 1)}
           >
-            <span>{prevCocktail.name}</span>
             <img
               src="/images/right-arrow.png"
               alt="right-arrow"
               aria-hidden="true"
+              className="pointer-events-none"
             />
+            <span>{prevCocktail.name}</span>
           </button>
 
           <button
-            className="text-left"
+            className="text-left flex items-center gap-2"
             onClick={() => goToSlide(currentIndex + 1)}
           >
             <span>{nextCocktail.name}</span>
@@ -117,6 +147,7 @@ const Menu = () => {
               src="/images/left-arrow.png"
               alt="left-arrow"
               aria-hidden="true"
+              className="pointer-events-none"
             />
           </button>
         </div>
@@ -127,8 +158,18 @@ const Menu = () => {
 
         <div className="recipe">
           <div ref={contentRef} className="info">
-            <p>Recipe for:</p>
-            <p id="title">{currentCocktail.name}</p>
+            <p>Bidang:</p>
+            <div id="title" className="space-y-1">
+              {currentUnits.length > 0 ? (
+                currentUnits.map((unit) => (
+                  <span key={unit} className="block">
+                    {unit}
+                  </span>
+                ))
+              ) : (
+                <span className="block">{currentCocktail.name}</span>
+              )}
+            </div>
           </div>
 
           <div className="details">

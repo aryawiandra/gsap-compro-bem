@@ -103,35 +103,43 @@ const mockTailLists = [
 const allCocktails = [
   {
     id: 1,
-    name: "Classic Mojito",
-    image: "/images/drink1.png",
-    title: "Simple Ingredients, Bold Flavor",
+    name: "KKI",
+    image: "/images/bidangKKI.png",
+    title: "Kantor Komunikasi & Informasi",
     description:
-      "Made with tequila, lime juice, and orange liqueur, the Margarita is easy to make and full of character. Add a salted rim for the perfect drink on summer nights.",
+      "Garda terdepan dalam membentuk, menjaga, dan mengembangkan citra BEM UI di mata publik.",
   },
   {
     id: 2,
-    name: "Raspberry Mojito",
-    image: "/images/drink2.png",
-    title: "A Zesty Classic That Never Fails",
+    name: "Internal",
+    image: "/images/bidangInternal.png",
+    title: "Bidang Internal",
     description:
-      "The Margarita is a classic that balances tangy lime, smooth tequila, and a touch of sweetness. Shaken, frozen, or on the rocks—it’s always crisp & refreshing.",
+      "Pilar utama dalam penguatan tata kelola internal, Bidang Internal hadir untuk memastikan keberlangsungan mekanisme organisasi yang efektif dan efisien di lingkungan BEM UI 2025.",
   },
   {
     id: 3,
-    name: "Violet Breeze",
-    image: "/images/drink3.png",
-    title: "Simple Ingredients, Bold Flavor",
+    name: "Minat & Bakat",
+    image: "/images/bidangMikat.png",
+    title: "Bidang Minat & Bakat",
     description:
-      "Made with tequila, lime juice, and orange liqueur, the Margarita is easy to make and full of character. Add a salted rim for the perfect drink on summer nights.",
+      "Hadir sebagai wadah pertumbuhan minat serta pengembangan bakat bagi mahasiswa Universitas Indonesia.",
   },
   {
     id: 4,
-    name: "Curacao Mojito",
-    image: "/images/drink4.png",
-    title: "Crafted With Care, Poured With Love",
+    name: "Sosial Politik",
+    image: "/images/bidangSospol.png",
+    title: "Bidang Sosial Politik",
     description:
-      "Each cocktail is made with fresh ingredients and a passion for perfecting every pour, whether you're celebrating or simply relaxing.",
+      "Berperan sebagai ujung tombak dalam merespons isu-isu sosial politik secara aktif dan progresif.",
+  },
+  {
+    id: 5,
+    name: "Keuangan",
+    image: "/images/bidangKeuangan.png",
+    title: "Bidang Keuangan",
+    description:
+      "Memegang peranan sentral dan strategis dalam mendukung keberlangsungan kegiatan operasional BEM UI 2025.",
   },
 ];
 
