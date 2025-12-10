@@ -1,72 +1,79 @@
-import gsap from 'gsap';
-import { useMediaQuery } from 'react-responsive'
-import { useGSAP } from '@gsap/react'
-import { featureLists, goodLists } from '../../constants/index.js'
+import gsap from "gsap";
+import { useMediaQuery } from "react-responsive";
+import { useGSAP } from "@gsap/react";
+import { featureLists, goodLists } from "../../constants/index.js";
 
 const Art = () => {
- const isMobile = useMediaQuery({ maxWidth: 767 });
- 
- useGSAP(() => {
-	const start = isMobile ? 'top 20%' : 'top top';
-	
-	const maskTimeline = gsap.timeline({
-	 scrollTrigger: {
-		trigger: '#art',
-		start,
-		end: 'bottom center',
-		scrub: 1.5,
-		pin: true
-	 }
-	})
-	
-	maskTimeline
-	 .to('.will-fade', { opacity: 0, stagger: 0.2, ease: 'power1.inOut', })
-	 .to('.masked-img', { scale: 1, maskPosition: 'center', maskSize: '400%', duration: 1, ease: 'power1.inOut '})
-	 .to('#masked-content', { opacity: 1, duration: 1, ease: 'power1.inOut'})
- })
- 
- return (
-	<div id="art">
-	 <div className="container mx-auto h-full pt-20">
-		<h2 className="will-fade">Filosofi</h2>
-		
-		<div className="content">
-		 <ul className="space-y-4 will-fade">
-			{goodLists.map((feature, index) => (
-			 <li key={index} className="flex items-center gap-2">
-				<img src="/images/check.png" alt="check" />
-				<p>{feature}</p>
-			 </li>
-			))}
-		 </ul>
-		 
-		 <div className="cocktail-img">
-			<img
-				src="/images/under-img-FILGO.jpg"
-				alt="cocktail"
-				className="abs-center masked-img size-full object-contain"
-			/>
-		 </div>
-		 
-		 <ul className="space-y-4 will-fade">
-			{featureLists.map((feature, index) => (
-			 <li key={index} className="flex items-center justify-start gap-2">
-				<img src="/images/check.png" alt="check" />
-				<p className="md:w-fit w-60">{feature}</p>
-			 </li>
-			))}
-		 </ul>
-		</div>
-		
-		<div className="masked-container">
-		 <h2 className="will-fade">Filosofi Logo</h2>
-		 <div id="masked-content">
-			<h3>Filosofi Logo Kami</h3>
-			<p>Lorem Ipsum.</p>
-		 </div>
-		</div>
-	 </div>
-	</div>
- )
-}
-export default Art
+  const isMobile = useMediaQuery({ maxWidth: 767 });
+
+  useGSAP(() => {
+    const start = isMobile ? "top 20%" : "top top";
+
+    const maskTimeline = gsap.timeline({
+      scrollTrigger: {
+        trigger: "#art",
+        start,
+        end: "bottom center",
+        scrub: 1.5,
+        pin: true,
+      },
+    });
+
+    maskTimeline
+      .to(".will-fade", { opacity: 0, stagger: 0.2, ease: "power1.inOut" })
+      .to(".masked-img", {
+        scale: 1,
+        maskPosition: "center",
+        maskSize: "400%",
+        duration: 1,
+        ease: "power1.inOut ",
+      })
+      .to("#masked-content", { opacity: 1, duration: 1, ease: "power1.inOut" });
+  });
+
+  return (
+    <div id="art">
+      <div className="container mx-auto h-full pt-20">
+        <h2 className="will-fade">Logo Kami</h2>
+
+        <div className="content">
+          <ul className="space-y-5 will-fade">
+            {goodLists.map((feature, index) => (
+              <li key={index} className="flex items-center gap-3">
+                <span className="text-2xl md:text-3xl leading-none">·</span>
+                <p className="text-2xl md:text-3xl font-extrabold">{feature}</p>
+              </li>
+            ))}
+          </ul>
+
+          <div className="cocktail-img">
+            <img
+              src="/images/under-img-FILGO.jpg"
+              alt="cocktail"
+              className="abs-center masked-img h-full w-[120%] max-w-none object-contain"
+            />
+          </div>
+
+          <ul className="space-y-5 will-fade">
+            {featureLists.map((feature, index) => (
+              <li key={index} className="flex items-center justify-end gap-2">
+                <p className="md:w-fit w-60 text-2xl md:text-3xl font-extrabold text-right">
+                  {feature}
+                </p>
+                <span className="text-2xl md:text-3xl leading-none">·</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="masked-container">
+          <h2 className="will-fade">Apa Artinya?</h2>
+          <div id="masked-content">
+            <h3>Siapa Tokoh di Balik BEM UI 2025?</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+export default Art;

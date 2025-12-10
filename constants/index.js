@@ -1,19 +1,15 @@
 const navLinks = [
   {
-    id: "Profil",
-    title: "Profil",
+    id: "/",
+    title: "Home",
   },
   {
-    id: "about",
-    title: "About Us",
+    id: "/fungsionaris",
+    title: "Fungsionaris",
   },
   {
-    id: "art",
-    title: "The Art",
-  },
-  {
-    id: "contact",
-    title: "Contact",
+    id: "/artikel",
+    title: "Artikel",
   },
 ];
 
@@ -74,6 +70,36 @@ const socials = [
   },
 ];
 
+const cocktailLists = [
+  {
+    name: "Pembangunan Internal",
+  },
+  {
+    name: "Pembentukan SDM",
+  },
+  {
+    name: "Akuntabel & Transparan",
+  },
+  {
+    name: "Inklusifitas Minat Bakat",
+  },
+];
+
+const mockTailLists = [
+  {
+    name: "Membangun Relasi",
+  },
+  {
+    name: "Mendorong Gerakan",
+  },
+  {
+    name: "Advokasi Mahasiswa",
+  },
+  {
+    name: "Pengembangan Karier",
+  },
+];
+
 const allCocktails = [
   {
     id: 1,
@@ -120,4 +146,6 @@ export {
   storeInfo,
   socials,
   allCocktails,
+  cocktailLists,
+  mockTailLists,
 };

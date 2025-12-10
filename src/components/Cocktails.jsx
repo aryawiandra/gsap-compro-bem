@@ -1,5 +1,6 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { cocktailLists, mockTailLists } from "../../constants";
 
 const Cocktails = () => {
   useGSAP(() => {
@@ -32,7 +33,31 @@ const Cocktails = () => {
         id="c-right-leaf"
       />
 
-      <div className="list value-row"></div>
+      <div className="list">
+        <div className="popular">
+          <ul>
+            {cocktailLists.map(({ name }) => (
+              <li key={name}>
+                <div className="md:me-28 left-text">
+                  <h3>{name}</h3>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="loved">
+          <ul>
+            {mockTailLists.map(({ name }) => (
+              <li key={name}>
+                <div className="me-28 right-text">
+                  <h3>{name}</h3>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </section>
   );
 };
